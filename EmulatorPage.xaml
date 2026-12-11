@@ -1,0 +1,67 @@
+<UserControl x:Class="LiteEmu.EmulatorPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <DockPanel Margin="0,0,0,12">
+      <TextBlock Text="Android display" Style="{StaticResource H1}" VerticalAlignment="Center"/>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <CheckBox x:Name="OverlayBox" Content="Stats" Style="{StaticResource Switch}" Click="Overlay_Click"
+                  VerticalAlignment="Center" Margin="0,0,18,8"
+                  ToolTip="Show FPS, CPU and RAM on the screen"/>
+        <ComboBox x:Name="VmBox" Width="190" DisplayMemberPath="Inst.Name"
+                  SelectionChanged="Vm_Changed" Margin="0,0,8,8"/>
+        <Button Content="Connect / refresh" Style="{StaticResource Accent}" Click="Connect_Click"/>
+      </StackPanel>
+    </DockPanel>
+
+    <Border Grid.Row="1" Background="#090B0F" CornerRadius="12" Padding="8">
+      <Grid>
+        <Image x:Name="Screen" Stretch="Uniform" Focusable="True"
+               MouseLeftButtonDown="Screen_MouseDown"
+               MouseLeftButtonUp="Screen_MouseUp"
+               MouseRightButtonDown="Screen_RightDown"
+               MouseRightButtonUp="Screen_RightUp"
+               MouseMove="Screen_MouseMove"
+               KeyDown="Screen_KeyDown"
+               KeyUp="Screen_KeyUp"
+               LostKeyboardFocus="Screen_LostKeyboardFocus"/>
+        <Border x:Name="Overlay" Visibility="Collapsed" IsHitTestVisible="False"
+                HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10"
+                Background="#B3000000" CornerRadius="8" Padding="11,6">
+          <TextBlock FontFamily="Consolas" FontSize="12" FontWeight="SemiBold" Foreground="White">
+            <Run x:Name="FpsRun" Text="FPS --"/><Run x:Name="CpuRun" Foreground="#C9CED8"/><Run x:Name="RamRun" Foreground="#C9CED8"/>
+          </TextBlock>
+        </Border>
+        <TextBlock x:Name="EmptyText" Text="Start an Android instance, then connect to its display."
+                   Foreground="{StaticResource Muted}" HorizontalAlignment="Center"
+                   VerticalAlignment="Center" TextAlignment="Center" FontSize="16"
+                   IsHitTestVisible="False"/>
+      </Grid>
+    </Border>
+
+    <StackPanel Grid.Row="2" Margin="0,10,0,0">
+      <WrapPanel Margin="0,0,0,6">
+        <Button x:Name="MacroRecBtn" Content="⏺  Record macro" Style="{StaticResource Chip}" Click="MacroRec_Click"/>
+        <ComboBox x:Name="MacroBox" Width="170" DisplayMemberPath="Name" Margin="0,0,8,8" VerticalAlignment="Center"/>
+        <Button x:Name="MacroPlayBtn" Content="▶  Play" Style="{StaticResource Chip}" Click="MacroPlay_Click"/>
+        <TextBlock Text="Repeat" Style="{StaticResource Hint}" VerticalAlignment="Center" Margin="4,0,6,8"/>
+        <TextBox x:Name="LoopBox" Text="1" Width="46" Margin="0,0,6,8" ToolTip="0 = repeat until you press Stop"/>
+        <TextBlock Text="times (0 = forever)" Style="{StaticResource Hint}" VerticalAlignment="Center" Margin="0,0,10,8"/>
+        <Button Content="Delete" Style="{StaticResource Ghost}" Click="MacroDelete_Click"/>
+        <TextBlock x:Name="MacroInfo" Style="{StaticResource Hint}" VerticalAlignment="Center" Margin="6,0,0,8"/>
+      </WrapPanel>
+      <DockPanel>
+      <TextBlock x:Name="StatusText" Text="Not connected" Foreground="{StaticResource Muted}"
+                 VerticalAlignment="Center"/>
+      <TextBlock DockPanel.Dock="Right" Text="Click the screen to send mouse and keyboard input."
+                 Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+    </DockPanel>
+    </StackPanel>
+  </Grid>
+</UserControl>
