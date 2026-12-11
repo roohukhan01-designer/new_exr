@@ -1,0 +1,27 @@
+<Window x:Class="LiteEmu.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="440" Height="250" WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen" ShowInTaskbar="False">
+  <Border Background="#14161B" BorderBrush="#343A46" BorderThickness="1" CornerRadius="18" Padding="30">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock Text="LITE" Foreground="#E8EAF0" FontSize="15" FontWeight="SemiBold"
+                   HorizontalAlignment="Center"/>
+        <TextBlock Text="EMU" Foreground="#4F8CFF" FontSize="38" FontWeight="Bold"
+                   HorizontalAlignment="Center" Margin="0,2,0,0"/>
+        <TextBlock Text="Android virtual machine for Windows" Foreground="#8B93A3"
+                   FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+      </StackPanel>
+      <ProgressBar Grid.Row="1" IsIndeterminate="True" Height="5" Margin="28,0,28,16"/>
+      <TextBlock Grid.Row="2" Text="Preparing your workspace…" Foreground="#8B93A3"
+                 FontSize="11" HorizontalAlignment="Center"/>
+    </Grid>
+  </Border>
+</Window>
