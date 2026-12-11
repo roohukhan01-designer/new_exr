@@ -1,0 +1,80 @@
+<UserControl x:Class="LiteEmu.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+      <TextBlock Text="Settings" Style="{StaticResource H1}"/>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <TextBlock Text="Setup status" Style="{StaticResource H2}"/>
+          <TextBlock x:Name="StatusText" LineHeight="22"/>
+          <WrapPanel Margin="0,12,0,0">
+            <Button Content="⚡  Run auto setup" Style="{StaticResource Accent}" Click="AutoSetup_Click"/>
+            <Button Content="🔍  Auto-detect" Click="Detect_Click"/>
+            <Button Content="⬇  Download ADB" Style="{StaticResource Accent}" Click="DlAdb_Click"/>
+            <Button Content="⬇  Install QEMU" Style="{StaticResource Accent}" Click="InstQemu_Click"/>
+            <Button Content="🛡  Enable Windows Hypervisor Platform" Click="Whpx_Click"/>
+          </WrapPanel>
+          <WrapPanel>
+            <Button Content="Get Android-x86 (light)" Click="GetX86_Click"/>
+            <Button Content="Get Bliss OS" Click="GetBliss_Click"/>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <TextBlock Text="File paths" Style="{StaticResource H2}"/>
+
+          <TextBlock Text="QEMU  (qemu-system-x86_64.exe)" Style="{StaticResource Lbl}"/>
+          <DockPanel Margin="0,0,0,10">
+            <Button DockPanel.Dock="Right" Content="Browse" Tag="qemu" Margin="8,0,0,0" Click="Browse_Click"/>
+            <TextBox x:Name="QemuBox"/>
+          </DockPanel>
+
+          <TextBlock Text="qemu-img  (qemu-img.exe)" Style="{StaticResource Lbl}"/>
+          <DockPanel Margin="0,0,0,10">
+            <Button DockPanel.Dock="Right" Content="Browse" Tag="img" Margin="8,0,0,0" Click="Browse_Click"/>
+            <TextBox x:Name="ImgBox"/>
+          </DockPanel>
+
+          <TextBlock Text="ADB  (adb.exe)" Style="{StaticResource Lbl}"/>
+          <DockPanel Margin="0,0,0,10">
+            <Button DockPanel.Dock="Right" Content="Browse" Tag="adb" Margin="8,0,0,0" Click="Browse_Click"/>
+            <TextBox x:Name="AdbBox"/>
+          </DockPanel>
+
+          <TextBlock Text="Android ISO (.iso)" Style="{StaticResource Lbl}"/>
+          <DockPanel Margin="0,0,0,4">
+            <Button DockPanel.Dock="Right" Content="Browse" Tag="iso" Margin="8,0,0,0" Click="Browse_Click"/>
+            <TextBox x:Name="IsoBox"/>
+          </DockPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <TextBlock Text="Engine options" Style="{StaticResource H2}"/>
+
+          <TextBlock Text="Speed mode" Style="{StaticResource Lbl}"/>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <RadioButton x:Name="AccelWhpx" GroupName="accel" Content="WHPX (fast, recommended)" Margin="0,0,20,0"/>
+            <RadioButton x:Name="AccelTcg" GroupName="accel" Content="TCG (slow, works everywhere)"/>
+          </StackPanel>
+
+          <TextBlock Text="Graphics" Style="{StaticResource Lbl}"/>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <RadioButton x:Name="GpuStd" GroupName="gpu" Content="Standard (safe)" Margin="0,0,20,0"/>
+            <RadioButton x:Name="GpuVirtio" GroupName="gpu" Content="Virtio (try if Standard is slow)"/>
+          </StackPanel>
+
+          <CheckBox x:Name="SoundBox" Content="Sound" Margin="0,0,0,8"/>
+          <CheckBox x:Name="BoostBox" Content="Higher priority for the emulator" Margin="0,0,0,14"/>
+
+          <Button Content="Save settings" Style="{StaticResource Accent}" HorizontalAlignment="Left" Click="Save_Click"/>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
