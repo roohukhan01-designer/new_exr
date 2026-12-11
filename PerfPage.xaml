@@ -1,0 +1,84 @@
+<UserControl x:Class="LiteEmu.PerfPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+      <TextBlock Text="Performance" Style="{StaticResource PageTitle}"/>
+      <TextBlock Text="See what the emulator uses, and make it faster." Style="{StaticResource PageSub}"/>
+
+      <!-- Live numbers -->
+      <Grid Margin="0,0,0,14">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="14"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource Card2}" Margin="0">
+          <StackPanel>
+            <TextBlock Text="EMULATOR CPU" Style="{StaticResource Eyebrow}" Margin="0,0,0,4"/>
+            <TextBlock x:Name="CpuText" Text="0%" FontSize="36" FontWeight="Bold"/>
+            <ProgressBar x:Name="CpuBar" Style="{StaticResource Bar}" Maximum="100" Margin="0,12,0,0"/>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="2" Style="{StaticResource Card2}" Margin="0">
+          <StackPanel>
+            <TextBlock Text="EMULATOR RAM" Style="{StaticResource Eyebrow}" Margin="0,0,0,4"/>
+            <TextBlock x:Name="RamText" Text="0 MB" FontSize="20" FontWeight="Bold" Margin="0,10,0,10" TextTrimming="CharacterEllipsis"/>
+            <ProgressBar x:Name="RamBar" Style="{StaticResource Bar}" Maximum="100">
+              <ProgressBar.Foreground>
+                <SolidColorBrush Color="#4ADE80"/>
+              </ProgressBar.Foreground>
+            </ProgressBar>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Border Style="{StaticResource Card2}">
+        <StackPanel>
+          <TextBlock Text="RUNNING INSTANCES" Style="{StaticResource Eyebrow}"/>
+          <Border Background="{StaticResource Field}" CornerRadius="10" Padding="6">
+            <ListBox x:Name="VmList" MaxHeight="160"/>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <!-- Make it faster -->
+      <Border Style="{StaticResource Card2}">
+        <StackPanel>
+          <TextBlock Text="Make it faster" Style="{StaticResource H2}"/>
+          <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,12"
+                     Text="Speed tweaks turn off Android animations and close background apps. It feels faster on weak PCs."/>
+          <WrapPanel>
+            <Button Content="⚡  Speed tweaks ON" Style="{StaticResource Accent}" Padding="20,9" Click="Tweak_Click"/>
+            <Button Content="Undo tweaks" Style="{StaticResource Chip}" Padding="16,9" Click="Undo_Click"/>
+            <Button Content="🧹  Close background apps" Style="{StaticResource Chip}" Padding="16,9" Click="KillBg_Click"/>
+          </WrapPanel>
+          <Border Height="1" Background="{StaticResource Line}" Margin="0,6,0,16"/>
+          <CheckBox x:Name="BoostBox" Content="High priority in Windows" Style="{StaticResource Switch}" Click="Boost_Click"/>
+          <TextBlock Text="Gives the emulator more CPU time than other apps." Style="{StaticResource Hint}" Margin="52,3,0,0"/>
+        </StackPanel>
+      </Border>
+
+      <!-- Tips -->
+      <Border Style="{StaticResource Card2}">
+        <StackPanel>
+          <TextBlock Text="Tips for weak PCs" Style="{StaticResource H2}"/>
+          <Grid Margin="0,0,0,8"><Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <TextBlock Text="✔" Foreground="{StaticResource Good}"/><TextBlock Grid.Column="1" TextWrapping="Wrap" Text="Use the Low-end preset (2 cores, 1.5 GB RAM)."/></Grid>
+          <Grid Margin="0,0,0,8"><Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <TextBlock Text="✔" Foreground="{StaticResource Good}"/><TextBlock Grid.Column="1" TextWrapping="Wrap" Text="Turn on Fast start, so Android opens in seconds."/></Grid>
+          <Grid Margin="0,0,0,8"><Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <TextBlock Text="✔" Foreground="{StaticResource Good}"/><TextBlock Grid.Column="1" TextWrapping="Wrap" Text="Use a light Android image like Android-x86 9.0."/></Grid>
+          <Grid Margin="0,0,0,8"><Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <TextBlock Text="✔" Foreground="{StaticResource Good}"/><TextBlock Grid.Column="1" TextWrapping="Wrap" Text="Keep virtualization ON in BIOS, and Windows Hypervisor Platform ON."/></Grid>
+          <Grid Margin="0,0,0,8"><Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <TextBlock Text="✔" Foreground="{StaticResource Good}"/><TextBlock Grid.Column="1" TextWrapping="Wrap" Text="Close Chrome and other heavy apps while you play."/></Grid>
+          <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <TextBlock Text="✔" Foreground="{StaticResource Good}"/><TextBlock Grid.Column="1" TextWrapping="Wrap" Text="Use a smaller screen size (960 x 540) in instance settings."/></Grid>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
