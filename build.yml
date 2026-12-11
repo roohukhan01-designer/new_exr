@@ -1,0 +1,60 @@
+name: Build LiteEmu Windows app and installer
+
+on:
+  push:
+    branches: [ main, master, "rebuild/**" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: liteemu-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish self-contained Windows app
+        run: dotnet publish LiteEmu.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o out
+
+      - name: Verify published app
+        shell: pwsh
+        run: |
+          if (!(Test-Path "out/LiteEmu.exe")) { throw "LiteEmu.exe was not produced." }
+          if ((Get-Item "out/LiteEmu.exe").Length -lt 1000000) { throw "Published EXE is unexpectedly small." }
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build selectable Windows installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { throw "Inno Setup compiler not found." }
+          & $iscc "installer/LiteEmu.iss"
+          if (!(Test-Path "installer-out/LiteEmu-Setup-1.1.0-x64.exe")) { throw "Installer was not produced." }
+
+      - name: Upload portable app
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiteEmu-portable-x64
+          path: out/LiteEmu.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiteEmu-Windows-Installer
+          path: installer-out/LiteEmu-Setup-1.1.0-x64.exe
+          if-no-files-found: error
+          retention-days: 14
