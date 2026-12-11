@@ -1,0 +1,131 @@
+<UserControl x:Class="LiteEmu.AppsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid AllowDrop="True" Drop="Page_Drop" Background="Transparent">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="350"/>
+      <ColumnDefinition Width="22"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- LEFT: device + tools -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <TextBlock Text="Device" Style="{StaticResource PageTitle}"/>
+        <TextBlock Text="Connect with ADB, then control Android." Style="{StaticResource PageSub}"/>
+
+        <Border Style="{StaticResource Card2}">
+          <StackPanel>
+            <TextBlock Text="CONNECTED DEVICES" Style="{StaticResource Eyebrow}"/>
+            <Border Background="{StaticResource Field}" CornerRadius="10" Padding="6">
+              <ListBox x:Name="DevList" Height="96" SelectionChanged="Dev_Changed"/>
+            </Border>
+            <WrapPanel Margin="0,12,0,0">
+              <Button Content="⟳  Refresh" Style="{StaticResource Chip}" Click="Refresh_Click"/>
+              <Button Content="Connect running" Style="{StaticResource Chip}" Click="Connect_Click"/>
+              <Button Content="Disconnect all" Style="{StaticResource Chip}" Click="Disc_Click"/>
+            </WrapPanel>
+            <TextBlock Text="CONNECT TO IP:PORT" Style="{StaticResource Eyebrow}" Margin="0,6,0,8"/>
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Content="Go" Style="{StaticResource Accent}" Margin="8,0,0,0" Padding="18,8" Click="ConnectIp_Click"/>
+              <TextBox x:Name="IpBox" Text="127.0.0.1:5555"/>
+            </DockPanel>
+          </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card2}">
+          <StackPanel>
+            <TextBlock Text="QUICK CONTROLS" Style="{StaticResource Eyebrow}"/>
+            <WrapPanel>
+              <Button Content="🏠  Home" Tag="3" Style="{StaticResource Chip}" Click="Key_Click"/>
+              <Button Content="◀  Back" Tag="4" Style="{StaticResource Chip}" Click="Key_Click"/>
+              <Button Content="▭  Recents" Tag="187" Style="{StaticResource Chip}" Click="Key_Click"/>
+              <Button Content="🔉  Vol -" Tag="25" Style="{StaticResource Chip}" Click="Key_Click"/>
+              <Button Content="🔊  Vol +" Tag="24" Style="{StaticResource Chip}" Click="Key_Click"/>
+            </WrapPanel>
+            <Border Height="1" Background="{StaticResource Line}" Margin="0,4,0,14"/>
+            <WrapPanel>
+              <Button Content="📷  Screenshot" Style="{StaticResource Chip}" Click="Shot_Click"/>
+              <Button x:Name="RecBtn" Content="🎥  Record screen" Style="{StaticResource Chip}" Click="Record_Click"/>
+              <Button Content="📁  Push file" Style="{StaticResource Chip}" Click="Push_Click"/>
+              <Button Content="🔄  Reboot" Style="{StaticResource Chip}" Click="Reboot_Click"/>
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card2}">
+          <StackPanel>
+            <TextBlock Text="ADB SHELL" Style="{StaticResource Eyebrow}"/>
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Content="Run" Margin="8,0,0,0" Padding="18,8" Click="Shell_Click"/>
+              <TextBox x:Name="ShellBox" FontFamily="Consolas" KeyDown="Shell_KeyDown"/>
+            </DockPanel>
+            <TextBlock Text="Example: getprop ro.product.model" Style="{StaticResource Hint}" FontFamily="Consolas" Margin="0,8,0,0"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- RIGHT: apps -->
+    <Grid Grid.Column="2">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+
+      <StackPanel>
+        <TextBlock Text="Apps" Style="{StaticResource PageTitle}"/>
+        <TextBlock Text="Install games and manage what you have." Style="{StaticResource PageSub}"/>
+      </StackPanel>
+
+      <!-- Drop zone -->
+      <Grid Grid.Row="1" Margin="0,0,0,14">
+        <Border Background="{StaticResource AccentSoft}" CornerRadius="14"/>
+        <Rectangle RadiusX="14" RadiusY="14" Stroke="{StaticResource AccentBrush}" StrokeThickness="1.5"
+                   StrokeDashArray="4 3" Opacity="0.7"/>
+        <DockPanel Margin="22,18">
+          <Button DockPanel.Dock="Right" Content="Install APK..." Style="{StaticResource Accent}" Margin="16,0,0,0"
+                  Padding="22,11" VerticalAlignment="Center" Click="Install_Click"/>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="⬇   Drop .apk files here" FontSize="15" FontWeight="SemiBold"/>
+            <TextBlock Text="Drag and drop anywhere on this page, or use the button." Style="{StaticResource Hint}" Margin="0,4,0,0"/>
+          </StackPanel>
+        </DockPanel>
+      </Grid>
+
+      <!-- Installed apps -->
+      <Border Grid.Row="2" Style="{StaticResource Card2}" Margin="0">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top" Text="INSTALLED APPS" Style="{StaticResource Eyebrow}"/>
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <Button DockPanel.Dock="Right" Content="⟳  Refresh list" Style="{StaticResource Chip}" Margin="8,0,0,0" Click="LoadApps_Click"/>
+            <TextBox x:Name="FilterBox" TextChanged="Filter_Changed" ToolTip="Type to search"/>
+          </DockPanel>
+          <WrapPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <Button Content="▶   Launch" Style="{StaticResource Accent}" Padding="22,9" Click="Launch_Click"/>
+            <Button Content="Clear data" Style="{StaticResource Chip}" Padding="16,9" Click="Clear_Click"/>
+            <Button Content="Uninstall" Style="{StaticResource Danger}" Padding="16,9" Click="Uninstall_Click"/>
+          </WrapPanel>
+          <ListBox x:Name="AppList">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="38"/>
+                    <ColumnDefinition Width="*"/>
+                  </Grid.ColumnDefinitions>
+                  <Border Width="28" Height="28" CornerRadius="8" Background="{StaticResource AccentSoft}" HorizontalAlignment="Left">
+                    <TextBlock Text="◆" FontSize="12" Foreground="{StaticResource AccentBrush}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <TextBlock Grid.Column="1" Text="{Binding Mode=OneWay}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>
