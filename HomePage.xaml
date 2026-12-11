@@ -1,0 +1,165 @@
+<UserControl x:Class="LiteEmu.HomePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="260"/>
+      <ColumnDefinition Width="22"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- LEFT: instance list -->
+    <DockPanel>
+      <TextBlock DockPanel.Dock="Top" Text="Instances" Style="{StaticResource PageTitle}"/>
+      <TextBlock DockPanel.Dock="Top" Text="Each one is its own Android." Style="{StaticResource PageSub}"/>
+      <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+        <Button Content="+   New instance" Style="{StaticResource Accent}" Margin="0,0,0,6" Padding="14,11" Click="New_Click"/>
+        <Button x:Name="CloneBtn" Content="Clone instance" Style="{StaticResource Chip}" Margin="0,0,0,6" Click="Clone_Click"/>
+        <Button Content="Delete instance" Style="{StaticResource Ghost}" Margin="0" Click="Delete_Click"/>
+      </StackPanel>
+      <ListBox x:Name="List" SelectionChanged="List_Changed">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="40"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <Border Width="32" Height="32" CornerRadius="9" Background="{StaticResource AccentSoft}" VerticalAlignment="Center">
+                <TextBlock Text="▣" Foreground="{StaticResource AccentBrush}" FontSize="15"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Name, Mode=OneWay}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,0">
+                  <Run Text="{Binding Cpus, Mode=OneWay}"/><Run Text=" cores  ·  "/><Run Text="{Binding RamMb, Mode=OneWay}"/><Run Text=" MB"/>
+                </TextBlock>
+              </StackPanel>
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+
+    <!-- RIGHT: details -->
+    <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+
+        <!-- Hero -->
+        <Border Style="{StaticResource Card2}">
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+              <GradientStop Color="#1F2A40" Offset="0"/>
+              <GradientStop Color="#1C1F26" Offset="0.7"/>
+            </LinearGradientBrush>
+          </Border.Background>
+          <StackPanel>
+            <TextBlock Text="SELECTED INSTANCE" Style="{StaticResource Eyebrow}" Margin="0,0,0,6"/>
+            <TextBlock x:Name="TitleText" FontSize="28" FontWeight="Bold"/>
+            <TextBlock x:Name="StatusText" Foreground="{StaticResource Muted}" Margin="0,6,0,18"/>
+            <WrapPanel>
+              <Button x:Name="StartBtn" Content="▶   Start" Style="{StaticResource Accent}" Padding="30,12" FontSize="14" Click="Start_Click"/>
+              <Button x:Name="StopBtn" Content="■   Stop" Padding="26,12" FontSize="14" Click="Stop_Click"/>
+              <Button Content="Force stop" Style="{StaticResource Ghost}" Padding="18,12" Click="Kill_Click"/>
+            </WrapPanel>
+            <TextBlock x:Name="ProblemText" Foreground="{StaticResource Bad}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+          </StackPanel>
+        </Border>
+
+        <!-- Settings -->
+        <Border Style="{StaticResource Card2}">
+          <StackPanel>
+            <TextBlock Text="Performance" Style="{StaticResource H2}"/>
+            <TextBlock Text="QUICK PRESET" Style="{StaticResource Eyebrow}"/>
+            <WrapPanel Margin="0,0,0,14">
+              <Button Content="🐢  Low-end PC" Tag="Low-end" Style="{StaticResource Chip}" Click="Preset_Click"/>
+              <Button Content="⚖  Balanced" Tag="Balanced" Style="{StaticResource Chip}" Click="Preset_Click"/>
+              <Button Content="🚀  High" Tag="High" Style="{StaticResource Chip}" Click="Preset_Click"/>
+            </WrapPanel>
+
+            <WrapPanel>
+              <StackPanel Width="210" Margin="0,0,14,12">
+                <TextBlock Text="Name" Style="{StaticResource Lbl}"/>
+                <TextBox x:Name="NameBox"/>
+              </StackPanel>
+              <StackPanel Width="90" Margin="0,0,14,12">
+                <TextBlock Text="CPU cores" Style="{StaticResource Lbl}"/>
+                <TextBox x:Name="CpuBox"/>
+              </StackPanel>
+              <StackPanel Width="110" Margin="0,0,14,12">
+                <TextBlock Text="RAM (MB)" Style="{StaticResource Lbl}"/>
+                <TextBox x:Name="RamBox"/>
+              </StackPanel>
+              <StackPanel Width="110" Margin="0,0,14,12">
+                <TextBlock Text="ADB port" Style="{StaticResource Lbl}"/>
+                <TextBox x:Name="PortBox"/>
+              </StackPanel>
+            </WrapPanel>
+
+            <Border Height="1" Background="{StaticResource Line}" Margin="0,4,0,16"/>
+
+            <CheckBox x:Name="SnapBox" Content="Fast start" Style="{StaticResource Switch}"/>
+            <TextBlock Text="Saves a snapshot when you press Stop, so Android opens in seconds." Style="{StaticResource Hint}" Margin="52,3,0,16"/>
+
+            <CheckBox x:Name="ResBox" Content="Custom Android screen size" Style="{StaticResource Switch}"/>
+            <TextBlock Text="Changes the size after start. Can help weak PCs." Style="{StaticResource Hint}" Margin="52,3,0,12"/>
+
+            <WrapPanel Margin="0,4,0,0">
+              <StackPanel Width="100" Margin="0,0,14,12">
+                <TextBlock Text="Width" Style="{StaticResource Lbl}"/>
+                <TextBox x:Name="WBox"/>
+              </StackPanel>
+              <StackPanel Width="100" Margin="0,0,14,12">
+                <TextBlock Text="Height" Style="{StaticResource Lbl}"/>
+                <TextBox x:Name="HBox"/>
+              </StackPanel>
+              <StackPanel Width="110" Margin="0,0,14,12">
+                <TextBlock Text="Density (DPI)" Style="{StaticResource Lbl}"/>
+                <TextBox x:Name="DpiBox"/>
+              </StackPanel>
+            </WrapPanel>
+
+            <Button Content="Save settings" Style="{StaticResource Accent}" HorizontalAlignment="Left" Click="Save_Click"/>
+          </StackPanel>
+        </Border>
+
+        <!-- First time setup -->
+        <Border Style="{StaticResource Card2}">
+          <StackPanel>
+            <TextBlock Text="First time setup" Style="{StaticResource H2}"/>
+
+            <Grid Margin="0,0,0,14">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource StepBadge}"><TextBlock Text="1" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+              <StackPanel Grid.Column="1">
+                <TextBlock Text="Create the disk" FontWeight="SemiBold"/>
+                <TextBlock x:Name="DiskText" Style="{StaticResource Hint}" Margin="0,3,0,8"/>
+                <Button Content="Create disk" Style="{StaticResource Chip}" HorizontalAlignment="Left" Margin="0" Click="CreateDisk_Click"/>
+              </StackPanel>
+            </Grid>
+
+            <Grid Margin="0,0,0,14">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource StepBadge}"><TextBlock Text="2" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+              <StackPanel Grid.Column="1">
+                <TextBlock Text="Install Android from the ISO" FontWeight="SemiBold"/>
+                <TextBlock Text="Only one time." Style="{StaticResource Hint}" Margin="0,3,0,8"/>
+                <Button Content="Install Android (ISO)" Style="{StaticResource Chip}" HorizontalAlignment="Left" Margin="0" Click="Install_Click"/>
+              </StackPanel>
+            </Grid>
+
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource StepBadge}"><TextBlock Text="3" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+              <StackPanel Grid.Column="1">
+                <TextBlock Text="Force stop, then press Start" FontWeight="SemiBold"/>
+                <TextBlock Text="Android now boots from the disk." Style="{StaticResource Hint}" Margin="0,3,0,0"/>
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>
