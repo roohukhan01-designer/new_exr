@@ -1,0 +1,79 @@
+<Window x:Class="LiteEmu.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LiteEmu" Width="1180" Height="780" MinWidth="940" MinHeight="640"
+        Background="{StaticResource Bg}" FontFamily="Segoe UI" FontSize="13"
+        TextElement.Foreground="{StaticResource Text}"
+        WindowStartupLocation="CenterScreen" PreviewKeyDown="Window_PreviewKeyDown">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="224"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <Border Background="#101217" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0" Padding="16">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Margin="4,8,4,26">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Border Width="36" Height="36" CornerRadius="11" Background="{StaticResource AccentBrush}" VerticalAlignment="Center">
+              <TextBlock Text="L" FontSize="23" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+              <TextBlock Text="LiteEmu" FontSize="22" FontWeight="Bold"/>
+              <TextBlock Text="ANDROID GAMING" Foreground="{StaticResource Muted}" FontSize="9" FontWeight="SemiBold"/>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom" Margin="4,16,4,2">
+          <Border Background="{StaticResource Panel}" CornerRadius="10" Padding="11">
+            <StackPanel>
+              <TextBlock Text="ENGINE STATUS" FontSize="9" FontWeight="Bold" Foreground="{StaticResource Muted}"/>
+              <TextBlock Text="QEMU · Android x86" Margin="0,5,0,0" FontSize="11"/>
+              <TextBlock Text="v1.1.0  ·  Windows x64" Foreground="{StaticResource Muted}" FontSize="10" Margin="0,3,0,0"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <StackPanel>
+          <TextBlock Text="WORKSPACE" Foreground="{StaticResource Muted}" FontSize="9" FontWeight="Bold" Margin="7,0,0,10"/>
+          <RadioButton Style="{StaticResource Nav}" Content="▦   Instances" Tag="home" IsChecked="True" Checked="Nav_Checked"/>
+          <RadioButton Style="{StaticResource Nav}" Content="▣   Android screen" Tag="emulator" Checked="Nav_Checked"/>
+          <RadioButton Style="{StaticResource Nav}" Content="◇   Apps and ADB" Tag="apps" Checked="Nav_Checked"/>
+          <TextBlock Text="GAMING" Foreground="{StaticResource Muted}" FontSize="9" FontWeight="Bold" Margin="7,20,0,10"/>
+          <RadioButton Style="{StaticResource Nav}" Content="⌖   Key mapping" Tag="keys" Checked="Nav_Checked"/>
+          <RadioButton Style="{StaticResource Nav}" Content="⌁   Performance" Tag="perf" Checked="Nav_Checked"/>
+          <TextBlock Text="PREFERENCES" Foreground="{StaticResource Muted}" FontSize="9" FontWeight="Bold" Margin="7,20,0,10"/>
+          <RadioButton Style="{StaticResource Nav}" Content="⚙   Settings" Tag="settings" Checked="Nav_Checked"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <Grid Grid.Column="1" Margin="0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="58"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <Border Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="22,0">
+        <DockPanel LastChildFill="True">
+          <TextBlock DockPanel.Dock="Right" Text="F11  ·  FULLSCREEN" Foreground="{StaticResource Muted}" FontSize="10" VerticalAlignment="Center"/>
+          <TextBlock Text="Your Android workspace" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </DockPanel>
+      </Border>
+      <ContentControl x:Name="Host" Grid.Row="1" Margin="24,22,24,14"/>
+      <Expander Grid.Row="2" IsExpanded="False" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0">
+        <Expander.Header>
+          <DockPanel Margin="12,4">
+            <TextBlock Text="DIAGNOSTICS &amp; ENGINE LOG" FontSize="10" FontWeight="Bold" Foreground="{StaticResource Muted}"/>
+            <TextBlock Text="  ·  saved to %AppData%\\LiteEmu\\liteemu.log" FontSize="10" Foreground="{StaticResource Muted}"/>
+          </DockPanel>
+        </Expander.Header>
+        <TextBox x:Name="LogBox" Height="132" Margin="12,0,12,12" IsReadOnly="True" FontFamily="Consolas" FontSize="11"
+                 Background="#0C0E12" BorderBrush="{StaticResource Line}" Foreground="#9FE3A8"
+                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+      </Expander>
+    </Grid>
+  </Grid>
+</Window>
